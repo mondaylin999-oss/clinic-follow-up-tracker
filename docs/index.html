@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PRACTICE BUILD — Clinic Follow-up Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f7a8c'/></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="banner" role="status">PRACTICE BUILD, NOT A SUBMISSION. Pre-built projects are disqualified from Hacknexus.</div>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Hacknexus practice · Healthcare</p>
+        <h1>Clinic Follow-up Tracker</h1>
+        <p class="lede">Track seeded follow-up visits and close them with a desk note. Fictional demo records only.</p>
+      </div>
+      <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
+    </header>
+
+    <main>
+      <section class="stats" id="stats"></section>
+      <p class="assistant" id="assistant"></p>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Priority queue</h2>
+          <div id="queue"></div>
+        </article>
+        <article class="panel">
+          <h2>Close a follow-up</h2>
+          <form id="closeForm">
+            <label>
+              Open visit
+              <select id="visitSelect"></select>
+            </label>
+            <label>
+              Desk note
+              <textarea id="closeNote" rows="4" placeholder="Patient reached. Review booked for Thursday."></textarea>
+            </label>
+            <button type="submit">Mark complete</button>
+          </form>
+          <p id="closeStatus" class="status" role="status"></p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>All follow-ups</h2>
+        <div class="filters">
+          <label>
+            Status
+            <select id="statusFilter">
+              <option value="all">All</option>
+              <option value="open">Open</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div id="visitList"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Add a follow-up</h2>
+        <form id="addForm" class="add-form">
+          <label>
+            Patient
+            <select id="patientSelect"></select>
+          </label>
+          <label>
+            Due date
+            <input id="dueDate" type="date" required />
+          </label>
+          <label class="wide">
+            Reason
+            <input id="reason" required maxlength="120" placeholder="Medicine review" />
+          </label>
+          <label class="check">
+            <input id="missed" type="checkbox" />
+            Missed last visit
+          </label>
+          <button type="submit">Add follow-up</button>
+        </form>
+        <p id="addStatus" class="status" role="status"></p>
+      </section>
+    </main>
+
+    <script src="./static-api.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
