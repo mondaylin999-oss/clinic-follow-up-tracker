@@ -1,0 +1,16 @@
+{
+  "name": "hacknexus-clinic-follow-up-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PRACTICE BUILD, NOT A SUBMISSION. Local clinic follow-up tracker.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
