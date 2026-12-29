@@ -1,0 +1,114 @@
+{
+  "clinic": {
+    "name": "Demo Lane Clinic",
+    "desk": "Follow-up desk",
+    "note": "Fictional patients for a practice prototype. Not real medical records."
+  },
+  "asOf": "2026-12-29",
+  "patients": [
+    {
+      "id": "p-meera",
+      "name": "Meera Shah",
+      "age": 54,
+      "condition": "Type 2 diabetes review",
+      "risk": "high",
+      "phoneHint": "demo-1001"
+    },
+    {
+      "id": "p-kabir",
+      "name": "Kabir Das",
+      "age": 31,
+      "condition": "Post-op wound check",
+      "risk": "medium",
+      "phoneHint": "demo-1002"
+    },
+    {
+      "id": "p-lina",
+      "name": "Lina Fernandes",
+      "age": 22,
+      "condition": "Asthma review",
+      "risk": "medium",
+      "phoneHint": "demo-1003"
+    },
+    {
+      "id": "p-omar",
+      "name": "Omar Qureshi",
+      "age": 61,
+      "condition": "Hypertension check",
+      "risk": "high",
+      "phoneHint": "demo-1004"
+    },
+    {
+      "id": "p-nisha",
+      "name": "Nisha Rao",
+      "age": 45,
+      "condition": "Thyroid follow-up",
+      "risk": "low",
+      "phoneHint": "demo-1005"
+    },
+    {
+      "id": "p-dev",
+      "name": "Dev Patel",
+      "age": 28,
+      "condition": "Physio progress review",
+      "risk": "low",
+      "phoneHint": "demo-1006"
+    }
+  ],
+  "followups": [
+    {
+      "id": "f-meera",
+      "patientId": "p-meera",
+      "reason": "Fasting sugar review and medicine check",
+      "dueOffsetDays": -4,
+      "status": "open",
+      "missedLastVisit": true,
+      "note": ""
+    },
+    {
+      "id": "f-kabir",
+      "patientId": "p-kabir",
+      "reason": "Wound check on day 7",
+      "dueOffsetDays": 0,
+      "status": "open",
+      "missedLastVisit": false,
+      "note": ""
+    },
+    {
+      "id": "f-lina",
+      "patientId": "p-lina",
+      "reason": "Inhaler technique and night symptoms",
+      "dueOffsetDays": 3,
+      "status": "open",
+      "missedLastVisit": false,
+      "note": ""
+    },
+    {
+      "id": "f-omar",
+      "patientId": "p-omar",
+      "reason": "Blood pressure log review",
+      "dueOffsetDays": -1,
+      "status": "open",
+      "missedLastVisit": true,
+      "note": ""
+    },
+    {
+      "id": "f-nisha",
+      "patientId": "p-nisha",
+      "reason": "Lab result discussion",
+      "dueOffsetDays": 6,
+      "status": "open",
+      "missedLastVisit": false,
+      "note": ""
+    },
+    {
+      "id": "f-dev",
+      "patientId": "p-dev",
+      "reason": "Shoulder mobility check",
+      "dueOffsetDays": -8,
+      "status": "completed",
+      "missedLastVisit": false,
+      "note": "Demo visit closed. Mobility improved."
+    }
+  ]
+}
