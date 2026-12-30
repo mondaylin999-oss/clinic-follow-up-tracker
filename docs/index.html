@@ -4,85 +4,125 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PRACTICE BUILD — Clinic Follow-up Tracker</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f7a8c'/></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%230d6b4f'/><path d='M8 3.2v9.6M3.2 8h9.6' stroke='%23fffdf8' stroke-width='1.8' stroke-linecap='round'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="banner" role="status">PRACTICE BUILD, NOT A SUBMISSION. Pre-built projects are disqualified from Hacknexus.</div>
-    <header class="top">
-      <div>
-        <p class="eyebrow">Hacknexus practice · Healthcare</p>
-        <h1>Clinic Follow-up Tracker</h1>
-        <p class="lede">Track seeded follow-up visits and close them with a desk note. Fictional demo records only.</p>
-      </div>
-      <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
-    </header>
 
-    <main>
-      <section class="stats" id="stats"></section>
-      <p class="assistant" id="assistant"></p>
-
-      <section class="grid">
-        <article class="panel">
-          <h2>Priority queue</h2>
-          <div id="queue"></div>
-        </article>
-        <article class="panel">
-          <h2>Close a follow-up</h2>
-          <form id="closeForm">
-            <label>
-              Open visit
-              <select id="visitSelect"></select>
-            </label>
-            <label>
-              Desk note
-              <textarea id="closeNote" rows="4" placeholder="Patient reached. Review booked for Thursday."></textarea>
-            </label>
-            <button type="submit">Mark complete</button>
-          </form>
-          <p id="closeStatus" class="status" role="status"></p>
-        </article>
-      </section>
-
-      <section class="panel">
-        <h2>All follow-ups</h2>
-        <div class="filters">
-          <label>
-            Status
-            <select id="statusFilter">
-              <option value="all">All</option>
-              <option value="open">Open</option>
-              <option value="completed">Completed</option>
-            </select>
-          </label>
+    <div class="page">
+      <header class="top">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <rect width="32" height="32" rx="10" fill="currentColor" />
+              <path d="M16 8v16M8 16h16" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Hacknexus practice · Healthcare</p>
+            <h1>Clinic Follow-up Tracker</h1>
+            <p class="lede">Track seeded follow-up visits and close them with a desk note. Fictional demo records only.</p>
+          </div>
         </div>
-        <div id="visitList"></div>
-      </section>
+        <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
+      </header>
 
-      <section class="panel">
-        <h2>Add a follow-up</h2>
-        <form id="addForm" class="add-form">
-          <label>
-            Patient
-            <select id="patientSelect"></select>
-          </label>
-          <label>
-            Due date
-            <input id="dueDate" type="date" required />
-          </label>
-          <label class="wide">
-            Reason
-            <input id="reason" required maxlength="120" placeholder="Medicine review" />
-          </label>
-          <label class="check">
-            <input id="missed" type="checkbox" />
-            Missed last visit
-          </label>
-          <button type="submit">Add follow-up</button>
-        </form>
-        <p id="addStatus" class="status" role="status"></p>
-      </section>
-    </main>
+      <main>
+        <section class="stats" id="stats" aria-label="Follow-up counts"></section>
+        <p class="assistant" id="assistant"></p>
+
+        <section class="grid">
+          <article class="panel panel-queue">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Desk queue</p>
+                <h2>Priority queue</h2>
+              </div>
+              <p class="panel-hint">Open a card to fill the close form.</p>
+            </div>
+            <div id="queue"></div>
+          </article>
+          <article class="panel panel-close">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Visit close</p>
+                <h2>Close a follow-up</h2>
+              </div>
+            </div>
+            <form id="closeForm">
+              <label>
+                Open visit
+                <select id="visitSelect"></select>
+              </label>
+              <p id="selectedVisitDetail" class="selected-visit"></p>
+              <label>
+                Desk note
+                <textarea id="closeNote" rows="4" placeholder="Patient reached. Review booked for Thursday."></textarea>
+              </label>
+              <button type="submit">Mark complete</button>
+            </form>
+            <p id="closeStatus" class="status" role="status"></p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <p class="panel-kicker">Full list</p>
+              <h2>All follow-ups</h2>
+            </div>
+            <div class="filters">
+              <label>
+                Status
+                <select id="statusFilter">
+                  <option value="all">All</option>
+                  <option value="open">Open</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="visitList" class="visit-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">New visit</p>
+              <h2>Add a follow-up</h2>
+            </div>
+          </div>
+          <form id="addForm" class="add-form">
+            <label>
+              Patient
+              <select id="patientSelect"></select>
+            </label>
+            <label>
+              Due date
+              <input id="dueDate" type="date" required />
+            </label>
+            <label class="wide">
+              Reason
+              <input id="reason" required maxlength="120" placeholder="Medicine review" />
+            </label>
+            <label class="check">
+              <input id="missed" type="checkbox" />
+              Missed last visit
+            </label>
+            <button type="submit">Add follow-up</button>
+          </form>
+          <p id="addStatus" class="status" role="status"></p>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        Fictional demo records for Demo Lane Clinic. Practice build, not a submission.
+      </footer>
+    </div>
 
     <script src="./static-api.js"></script>
     <script src="./app.js"></script>
